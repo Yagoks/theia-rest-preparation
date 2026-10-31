@@ -1,7 +1,7 @@
 # Theia - Long Rest Spell Preparation
 
 After a Long Rest, the owner of a spellcaster picks which spells **already on the sheet** are prepared. Nothing is
-created or deleted: only the prepared state changes. Foundry VTT v13, dnd5e 5.x.
+created or deleted: only the prepared state changes. Foundry VTT v13 and v14, dnd5e 5.3.
 
 ## How it works
 - **After a Long Rest** the preparation window opens for the character's owner (their player if connected, otherwise

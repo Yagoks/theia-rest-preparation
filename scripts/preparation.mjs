@@ -5,6 +5,8 @@
 // - The window opens when the Long Rest completes (for the owner if connected, else the GM). It never opens on login.
 // - "Prepare Spells" in the sheet header opens it any time; it is highlighted while a preparation is pending.
 
+import { syncSpellBook } from "./spell-book-sync.mjs";
+
 const ID = "theia-rest-preparation";
 const FLAG = "theiaRestPreparation";
 const { ApplicationV2 } = foundry.applications.api;
@@ -268,7 +270,7 @@ function maybeOpen(actor) {
 
 Hooks.once("ready", () => {
   if (game.system.id !== "dnd5e") return;
-  game.modules.get(ID).api = { open: openPreparation, preview: actor => openPreparation(actor, { preview: true }), classGroups };
+  game.modules.get(ID).api = { open: openPreparation, preview: actor => openPreparation(actor, { preview: true }), classGroups, syncSpellBook };
 
   // The client completing the rest marks the preparation as pending; the flag reaches the owner, whose client opens it.
   Hooks.on("dnd5e.restCompleted", async (actor, result) => {

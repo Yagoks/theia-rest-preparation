@@ -14,6 +14,11 @@ created or deleted: only the prepared state changes. Foundry VTT v13 and v14, dn
   class's limit, if the spells changed meanwhile, or if a newer rest was taken.
 - Cantrips, always-prepared and innate spells are never touched.
 
+## Spell Book module
+With [Spell Book](https://github.com/Sayshal/spell-book) active, the sheet is the source of truth: every spell prepared or
+unprepared on the sheet (or in this module's window) updates Spell Book's own prepared list, and Spell Book's window after
+a rest is turned off on every client. Turn it off with the setting *Spell Book follows the character sheet*.
+
 ## Configuration (per actor)
 `flags.world.theiaRestPreparation`:
 ```json
@@ -26,7 +31,7 @@ created or deleted: only the prepared state changes. Foundry VTT v13 and v14, dn
 - Limit: the class's *Prepared Spells* scale value (identifier `prepared-spells`), else the system's preparation max.
 
 ## API
-`game.modules.get("theia-rest-preparation").api` — `open(actor)`, `preview(actor)` (read only), `classGroups(actor)`.
+`game.modules.get("theia-rest-preparation").api` — `open(actor)`, `preview(actor)` (read only), `classGroups(actor)`, `syncSpellBook(actor)`.
 
 ## Install
 Manifest: `https://github.com/Yagoks/theia-rest-preparation/releases/latest/download/module.json`
